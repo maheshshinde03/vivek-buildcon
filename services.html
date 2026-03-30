@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Vivek Buildcon</title>
+  <meta name="description"
+    content="Comprehensive real estate services - buying, renting, selling, legal assistance, property management and more.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .process-step {
+      text-align: center;
+      padding: 36px 24px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .process-step:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-number {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .process-step h5 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .process-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 60px;
+      color: var(--secondary);
+      font-size: 1.5rem;
+    }
+
+    .service-detail-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+      transition: var(--transition);
+    }
+
+    .service-detail-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-detail-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .service-detail-body {
+      padding: 28px;
+    }
+
+    .service-detail-body h4 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .service-detail-body p {
+      color: var(--gray);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .service-detail-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+
+    .service-detail-body ul li {
+      font-size: 0.85rem;
+      color: #555;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-detail-body ul li i {
+      color: var(--secondary);
+      font-size: 0.8rem;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-question {
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .faq-question i {
+      color: var(--secondary);
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 22px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 22px 18px;
+    }
+
+    .faq-answer p {
+      color: var(--gray);
+      font-size: 0.88rem;
+      line-height: 1.8;
+      margin: 0;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.png" alt="Vivek Buildcon Logo" class="brand-logo">Vivek<span>Buildcon</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn-nav-cta nav-link" href="contact.html">List Property</a></li>
+          <li class="nav-item">
+            <a href="https://wa.me/917083531138" class="whatsapp-nav-link" target="_blank" aria-label="Chat on WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our <span style="color:var(--secondary)">Services</span></h1>
+      <p class="mb-3" style="color:rgba(255,255,255,0.8)">Comprehensive real estate solutions for every need</p>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Services</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col text-center">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Complete <span class="highlight">Real Estate Solutions</span></h2>
+          <div class="section-divider center"></div>
+          <p class="text-muted">From finding your dream property to completing the paperwork – we handle it all</p>
+        </div>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=500&q=80" alt="Buy Property"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-shopping-cart me-2" style="color:var(--secondary)"></i>Buy Property</h4>
+              <p>Find verified residential and commercial properties for sale across Pune. Transparent pricing and full
+                legal support.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Site visits arranged within 24 hrs</li>
+                <li><i class="fas fa-check-circle"></i> Price negotiation by experts</li>
+                <li><i class="fas fa-check-circle"></i> Loan assistance available</li>
+                <li><i class="fas fa-check-circle"></i> Complete registration support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80" alt="Rent Property"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-key me-2" style="color:var(--secondary)"></i>Rent Property</h4>
+              <p>Find furnished/unfurnished flats, villas, offices, and shops for rent with verified landlords and
+                transparent agreements.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Verified tenant/landlord matching</li>
+                <li><i class="fas fa-check-circle"></i> Draft rental agreement</li>
+                <li><i class="fas fa-check-circle"></i> Background verification</li>
+                <li><i class="fas fa-check-circle"></i> Zero brokerage options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="Office Space"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-briefcase me-2" style="color:var(--secondary)"></i>Office Spaces</h4>
+              <p>Premium office spaces, coworking hubs, and business parks for startups, SMEs, and enterprises across
+                metro cities.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Ready-to-move & bare shell options</li>
+                <li><i class="fas fa-check-circle"></i> Flexible lease terms</li>
+                <li><i class="fas fa-check-circle"></i> Interior design support</li>
+                <li><i class="fas fa-check-circle"></i> Facility management</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&q=80" alt="Shops"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-store me-2" style="color:var(--secondary)"></i>Shops & Showrooms</h4>
+              <p>High-street retail shops, mall spaces, and showroom units for sale or rent in prime commercial
+                locations.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> High footfall locations</li>
+                <li><i class="fas fa-check-circle"></i> Verified ownership documents</li>
+                <li><i class="fas fa-check-circle"></i> Zoning compliance check</li>
+                <li><i class="fas fa-check-circle"></i> Trade license guidance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80" alt="Plots"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-map me-2" style="color:var(--secondary)"></i>Land & Plots</h4>
+              <p>Residential, commercial, NA, and agricultural plots for investment or construction across India.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Title deed verification</li>
+                <li><i class="fas fa-check-circle"></i> Soil testing for construction</li>
+                <li><i class="fas fa-check-circle"></i> Encumbrance certificate</li>
+                <li><i class="fas fa-check-circle"></i> Survey & demarcation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="service-detail-card">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=500&q=80" alt="Legal"
+              class="service-detail-img">
+            <div class="service-detail-body">
+              <h4><i class="fas fa-file-signature me-2" style="color:var(--secondary)"></i>Legal & Documentation</h4>
+              <p>Complete legal advisory, stamp duty calculation, property registration, and documentation support by
+                our legal team.</p>
+              <ul>
+                <li><i class="fas fa-check-circle"></i> Sale deed drafting</li>
+                <li><i class="fas fa-check-circle"></i> Stamp duty & registration</li>
+                <li><i class="fas fa-check-circle"></i> RERA compliance guidance</li>
+                <li><i class="fas fa-check-circle"></i> Property dispute resolution</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-padding" style="background:var(--light)">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col text-center">
+          <span class="section-label">Simple Process</span>
+          <h2 class="section-title">How It <span class="highlight">Works</span></h2>
+          <div class="section-divider center"></div>
+        </div>
+      </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-6 col-md-3" data-reveal>
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <h5>Tell Us Your Need</h5>
+            <p>Fill out a simple requirement form or call us and let our team know what you're looking for.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-reveal>
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <h5>Get Curated Options</h5>
+            <p>Our experts shortlist the best matching verified properties within 24 hours.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-reveal>
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <h5>Visit & Evaluate</h5>
+            <p>Schedule site visits, do walkthroughs, and evaluate with our expert guidance.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-reveal>
+          <div class="process-step">
+            <div class="step-number">4</div>
+            <h5>Seal the Deal</h5>
+            <p>Finalize the deal, complete paperwork, register and move in stress-free.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="achievements-section">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-6 col-md-3">
+          <div class="achievement-card">
+            <div class="icon"><i class="fas fa-home"></i></div>
+            <div class="counter-val" data-target="50">0</div><span class="counter-plus">+</span>
+            <p>Properties Listed</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="achievement-card">
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <div class="counter-val" data-target="20">0</div><span class="counter-plus">+</span>
+            <p>Happy Clients</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="achievement-card">
+            <div class="icon"><i class="fas fa-city"></i></div>
+            <div class="counter-val" data-target="5">0</div><span class="counter-plus">+</span>
+            <p>Cities Covered</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="achievement-card">
+            <div class="icon"><i class="fas fa-award"></i></div>
+            <div class="counter-val" data-target="2">0</div><span class="counter-plus">+</span>
+            <p>Years of Service</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col text-center">
+          <span class="section-label">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
+          <div class="section-divider center"></div>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8" data-reveal>
+
+          <div class="faq-item">
+            <div class="faq-question">How does Vivek Buildcon verify listings? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>Every property is physically verified by our trained agents. We check ownership documents, legal
+                status, on-site conditions, and confirm pricing before listing it on our platform.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">What is the brokerage fee? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>For rentals, brokerage is typically 1 month's rent (split between tenant and owner). For property
+                sales, it is 1% of the deal value. We are fully transparent – no hidden charges.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Can I list my property for free? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>Yes! You can list your property on Vivek Buildcon for free. Our team will contact you to verify the
+                details and create a professional listing with photos and full description.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Do you assist with home loans? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              <p>Absolutely. We are partnered with 10+ leading banks and NBFCs. Our financial advisors will help you
+                compare loan options, calculate EMIs, and get the best interest rates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">How long does property registration take? <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Once documents are ready, sub-registrar appointments are typically available within 3–7 working days.
+                Our legal team guides you through the entire process including stamp duty payment and document
+                execution.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gradient);padding:70px 0;">
+    <div class="container text-center text-white" data-reveal>
+      <h2 style="font-size:2rem;margin-bottom:14px;">Need Expert Real Estate Help?</h2>
+      <p style="opacity:0.85;margin-bottom:28px;">Our advisors are available Mon–Sat from 10AM to 8PM. No commitment
+        needed.</p>
+      <a href="contact.html" class="btn-outline-custom" style="display:inline-flex;">Contact Us Today <i
+          class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-brand" href="index.html">
+            <img src="assets/logo.png" alt="Vivek Buildcon Logo" class="brand-logo footer-logo">Vivek<span>Buildcon</span>
+          </a>
+          <p class="footer-desc">Pune’s most trusted real estate platform. We connect buyers, sellers, and renters with
+            verified properties across the city, ensuring a seamless and transparent experience.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/people/vivek-buildcon-and-real-estate/61586101260093/#" target="_blank"
+              rel="noopener noreferrer" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/vivekbuildcon1/" target="_blank" rel="noopener noreferrer"
+              class="social-link"><i class="fab fa-instagram"></i></a>
+
+            <!-- <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a> -->
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+            <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Property Types</h6>
+          <ul class="footer-links">
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Flats & Apartments</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Office Spaces</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Shops & Showrooms</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Land & Plots</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> New Projects</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Contact Info</h6>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Shop No. 12, Bhau Smruti, Umbrya Ganpati Chowk,
+                Opposite New Bikaner Sweets, Dhayari, Pune, India, Maharashtra - 411041</a></li>
+            <li><a href="tel:+917796367677"><i class="fas fa-phone"></i> +91 77963 67677</a></li>
+            <li><a href="mailto:vivekbuildcon1@gmail.com"><i class="fas fa-envelope"></i> vivekbuildcon1@gmail.com</a>
+            </li>
+            <li><a href="#"><i class="fas fa-clock"></i> Mon–Sat: 10AM – 8PM</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2026 <span>Vivek Buildcon</span>. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+
+</html>

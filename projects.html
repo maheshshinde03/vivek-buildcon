@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties & Projects | Vivek Buildcon</title>
+  <meta name="description"
+    content="Browse all properties - flats, office spaces, shops, plots, villas and new projects at Vivek Buildcon.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.png" alt="Vivek Buildcon Logo" class="brand-logo">Vivek<span>Buildcon</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn-nav-cta nav-link" href="contact.html">List Property</a></li>
+          <li class="nav-item">
+            <a href="https://wa.me/917083531138" class="whatsapp-nav-link" target="_blank"
+              aria-label="Chat on WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>All <span style="color:var(--secondary)">Properties</span></h1>
+      <p class="mb-3" style="color:rgba(255,255,255,0.8)">Explore verified listings across every category</p>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Projects</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- PROPERTIES SECTION -->
+  <section class="section-padding properties-section">
+    <div class="container">
+
+      <!-- Category Tabs -->
+      <ul class="nav prop-tabs mb-5 flex-wrap justify-content-center">
+        <li class="nav-item"><button class="nav-link prop-tab-btn active" data-target="all">All</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="flat">Flats</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="office">Office Space</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="shop">Shops</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="plot">Plots</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="villa">Villas</button></li>
+        <li class="nav-item"><button class="nav-link prop-tab-btn" data-target="new">New Projects</button></li>
+      </ul>
+
+      <!-- ALL -->
+      <div class="row g-4 prop-grid" data-category="all" style="display:flex">
+
+        <!-- 1 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/rent-flats/dhayari1-rent.png" alt="Modern Flat">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹28,000 <span>/ month</span></div>
+              <div class="prop-title">Premium 3BHK Flat in Dhayari</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1400 sq.ft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/office-space/office-baner.png" Office Space">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹ 3.5 Crore</div>
+              <div class="prop-title">Modern Office Space – IT Hub</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Baner, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>2,109 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-car"></i><span>Parking</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-wifi"></i><span>Internet</span><strong>Yes</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="New Project">
+              <span class="prop-badge new">New Launch</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹1 Crore</div>
+              <div class="prop-title">Luxury Apartments – Skyline Grand</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1600 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/shop-rent/shop-rent-Sinhgad-Road1.png" alt="Shop">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹45,000 <span>/ month</span></div>
+              <div class="prop-title">Prime Retail Shop – Sinhgad Road</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Sinhgad Road, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>800 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Frontage</span><strong>20 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-layer-group"></i><span>Floor</span><strong>G+1</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/land/Nanded-city-plot1.png" alt="Plot">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹1.6 Crore</div>
+              <div class="prop-title">Residential Plot – Gated Community</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Nanded City, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-ruler-combined"></i><span>Area</span><strong>1950 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Road Width</span><strong>30 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-seedling"></i><span>Type</span><strong>NA</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Villa">
+              <span class="prop-badge new">New</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹2 Crore</div>
+              <div class="prop-title">Independent Villa with Pool</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>4200 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/Sale-flats/Narhe1.png" alt="2BHK Flat">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹75 Lakh</div>
+              <div class="prop-title">2BHK Ready-to-Move Flat</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Narhe, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1380 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="Co-working">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹45,000 <span>/ month</span></div>
+              <div class="prop-title">Co-working Space – Business Park</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Wakad, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>600 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-users"></i><span>Seats</span><strong>15</strong></div>
+                <div class="prop-feat"><i class="fas fa-building"></i><span>Floor</span><strong>12th</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/New Launch/Lohia Pratham Vihar.png" alt="New Project 2">
+              <span class="prop-badge new">New Launch</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹62.5-67.5 Lakh</div>
+              <div class="prop-title">Lohia Pratham Vihar</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>614 - 666
+                    sq.ft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end all grid -->
+
+      <!-- FLAT -->
+      <div class="row g-4 prop-grid" data-category="flat" style="display:none">
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/rent-flats/ambegaon1.png" alt="Flat">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹22,000 <span>/ month</span></div>
+              <div class="prop-title">Spacious 3BHK Flat in Ambegaon, Pune</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Ambegaon, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1200 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/Sale-flats/koregaon-park.png" alt="Flat 2">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">1.9 Cr</div>
+              <div class="prop-title">Spacious 3BHK Flat in Koregaon Park</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Koregaon Park Annexe, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1,750 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/rent-flats/dhayari-rent2.png" alt="1BHK">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹18,000 <span>/ month</span></div>
+              <div class="prop-title">2 BHK – Furnished Flat</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>690 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFICE -->
+      <div class="row g-4 prop-grid" data-category="office" style="display:none">
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Office">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹7 Lakh</div>
+              <div class="prop-title">Modern Office Space – IT Hub</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Hinjewadi, Pune,</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>Hinjewadi,
+                    Pune,</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-car"></i><span>Parking</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-wifi"></i><span>Internet</span><strong>Yes</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="Co-working">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹45,000 <span>/ month</span></div>
+              <div class="prop-title">Co-working Space – Business Park</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Wakad, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>600 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-users"></i><span>Seats</span><strong>15</strong></div>
+                <div class="prop-feat"><i class="fas fa-building"></i><span>Floor</span><strong>12th</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOP -->
+      <div class="row g-4 prop-grid" data-category="shop" style="display:none">
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/shop-rent/shop-rent-Sinhgad-Road1.png" alt="Shop">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹45,000 <span>/ month</span></div>
+              <div class="prop-title">Prime Retail Shop – Sinhgad Road</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Sinhgad Road, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>800 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Frontage</span><strong>20 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-layer-group"></i><span>Floor</span><strong>G+1</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/shop-rent/mundhwa1.png" alt="Shop">
+              <span class="prop-badge rent">Rent</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹60,000 <span>/ month</span></div>
+              <div class="prop-title">Prime Retail Shop – Mundhwa</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Mundhwa, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>800 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Frontage</span><strong>20 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-layer-group"></i><span>Floor</span><strong>G+1</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/shop-rent/shop-baner.png" alt="Showroom">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹7.5 Crore</div>
+              <div class="prop-title">Showroom Space – In Mall</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Baner, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>2100 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Frontage</span><strong>40 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-car"></i><span>Parking</span><strong>Yes</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLOT -->
+      <div class="row g-4 prop-grid" data-category="plot" style="display:none">
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/land/Nanded-city-plot1.png" alt="Plot">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹1.6 Crore</div>
+              <div class="prop-title">Residential Plot – Gated Community</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Nanded City, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-ruler-combined"></i><span>Area</span><strong>1950 sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Road Width</span><strong>30 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-seedling"></i><span>Type</span><strong>NA</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/land/urali-kanchan.png" alt="Farm Plot">
+              <span class="prop-badge sale">For Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹30.98 Lac</div>
+              <div class="prop-title">NA Plot – Highway Facing</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Uruli Kanchan, Punea</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-ruler-combined"></i><span>Area</span><strong>2,000
+                    /sqft</strong>
+                </div>
+                <div class="prop-feat"><i class="fas fa-road"></i><span>Road</span><strong>40 ft</strong></div>
+                <div class="prop-feat"><i class="fas fa-seedling"></i><span>Type</span><strong>NA</strong></div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VILLA -->
+      <div class="row g-4 prop-grid" data-category="villa" style="display:none">
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Villa">
+              <span class="prop-badge new">New</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹2 Crore</div>
+              <div class="prop-title">Independent Villa with Pool</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>4</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>4200 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/Villas/ambegaon-villa.png" alt="Luxury Villa">
+              <span class="prop-badge rent">Sale</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹2.25 Crore</div>
+              <div class="prop-title">3 BHK Villa</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Ambegaon Kh, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>6</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>5</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>6000 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW PROJECTS -->
+      <div class="row g-4 prop-grid" data-category="new" style="display:none">
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/New Launch/Sarthak Highreach.png" alt="New Project">
+              <span class="prop-badge new">New Launch</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹70 - 89.01 Lakh</div>
+              <div class="prop-title">Luxury Apartments – Sarthak Highreach</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>616 - 782
+                    sq.ft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="assets/New Launch/Lohia Pratham Vihar.png" alt="New Project 2">
+              <span class="prop-badge new">New Launch</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹62.5-67.5 Lakh</div>
+              <div class="prop-title">Lohia Pratham Vihar</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>2</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>614 - 666
+                    sq.ft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-reveal>
+          <div class="property-card">
+            <div class="property-img-wrap">
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="New Project">
+              <span class="prop-badge new">New Launch</span>
+              <button class="prop-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="property-body">
+              <div class="prop-price">₹1 Crore</div>
+              <div class="prop-title">Luxury Apartments – Skyline Grand</div>
+              <div class="prop-location"><i class="fas fa-map-marker-alt"></i> Dhayari, Pune</div>
+              <div class="prop-features">
+                <div class="prop-feat"><i class="fas fa-bed"></i><span>Beds</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-bath"></i><span>Baths</span><strong>3</strong></div>
+                <div class="prop-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1600 sqft</strong>
+                </div>
+              </div>
+              <a href="contact.html" class="btn-view-details">Get Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-brand" href="index.html">
+            <img src="assets/logo.png" alt="Vivek Buildcon Logo"
+              class="brand-logo footer-logo">Vivek<span>Buildcon</span>
+          </a>
+          <p class="footer-desc">Pune’s most trusted real estate platform. We connect buyers, sellers, and renters with
+            verified properties across the city, ensuring a seamless and transparent experience.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/people/vivek-buildcon-and-real-estate/61586101260093/#" target="_blank"
+              rel="noopener noreferrer" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/vivekbuildcon1/" target="_blank" rel="noopener noreferrer"
+              class="social-link"><i class="fab fa-instagram"></i></a>
+
+            <!-- <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a> -->
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+            <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Property Types</h6>
+          <ul class="footer-links">
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Flats & Apartments</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Office Spaces</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Shops & Showrooms</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Land & Plots</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> New Projects</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Contact Info</h6>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Shop No. 12, Bhau Smruti, Umbrya Ganpati Chowk,
+                Opposite New Bikaner Sweets, Dhayari, Pune, India, Maharashtra - 411041</a></li>
+            <li><a href="tel:+917796367677"><i class="fas fa-phone"></i> +91 77963 67677</a></li>
+            <li><a href="mailto:vivekbuildcon1@gmail.com"><i class="fas fa-envelope"></i> vivekbuildcon1@gmail.com</a>
+            </li>
+            <li><a href="#"><i class="fas fa-clock"></i> Mon–Sat: 10AM – 8PM</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2026 <span>Vivek Buildcon</span>. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

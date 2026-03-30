@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | Vivek Buildcon</title>
+  <meta name="description"
+    content="View full property details including photos, amenities, price, and location at Vivek Buildcon.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .detail-hero {
+      padding-top: 88px;
+      background: var(--light);
+    }
+
+    .gallery-main {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      transition: opacity 0.4s;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-thumb {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: var(--transition);
+      height: 90px;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      opacity: 1;
+      box-shadow: 0 0 0 3px var(--secondary);
+    }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+      position: sticky;
+      top: 90px;
+    }
+
+    .detail-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--secondary);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.1;
+    }
+
+    .detail-price small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .detail-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .detail-feat {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .detail-feat i {
+      font-size: 1.3rem;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .detail-feat span {
+      font-size: 0.75rem;
+      color: var(--gray);
+      display: block;
+    }
+
+    .detail-feat strong {
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .info-section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 28px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .amenities-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .amenity-tag {
+      background: var(--light);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #eee;
+    }
+
+    .amenity-tag i {
+      color: var(--secondary);
+      font-size: 0.8rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table tr:nth-child(even) td {
+      background: var(--light);
+    }
+
+    .spec-table td {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .spec-table td:first-child {
+      color: var(--gray);
+      width: 45%;
+      font-weight: 500;
+    }
+
+    .spec-table td:last-child {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .agent-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid #eee;
+      box-shadow: var(--shadow-sm);
+      margin-top: 20px;
+    }
+
+    .agent-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+    }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 280px;
+      border: none;
+      display: block;
+    }
+
+    .similar-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+      transition: var(--transition);
+    }
+
+    .similar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .similar-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .similar-card .sc-body {
+      padding: 16px;
+    }
+
+    .similar-card .sc-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--secondary);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .similar-card .sc-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .similar-card .sc-loc {
+      font-size: 0.82rem;
+      color: var(--gray);
+    }
+
+    @media (max-width:767px) {
+      .detail-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-main img {
+        height: 260px;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.png" alt="Vivek Buildcon Logo" class="brand-logo">Vivek<span>Buildcon</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn-nav-cta nav-link" href="contact.html">List Property</a>
+          </li>
+          <li class="nav-item">
+            <a href="https://wa.me/917083531138" class="whatsapp-nav-link" target="_blank" aria-label="Chat on WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="detail-hero">
+    <div class="container py-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1" style="font-size:0.85rem;">
+              <li class="breadcrumb-item"><a href="index.html" style="color:var(--secondary)">Home</a></li>
+              <li class="breadcrumb-item"><a href="projects.html" style="color:var(--secondary)">Projects</a></li>
+              <li class="breadcrumb-item active">Property Details</li>
+            </ol>
+          </nav>
+          <h1 style="font-size:1.7rem;color:var(--primary);margin:0;">Spacious 3BHK Flat in Bandra West</h1>
+        </div>
+        <div class="text-md-end">
+          <div style="font-size:1.8rem;font-weight:800;color:var(--secondary);font-family:'Poppins',sans-serif;">
+            ₹28,000<small style="font-size:0.9rem;font-weight:500;color:var(--gray);"> / month</small></div>
+          <span
+            style="background:rgba(240,165,0,0.15);color:#d48a00;font-size:0.8rem;font-weight:700;padding:4px 12px;border-radius:20px;"><i
+              class="fas fa-circle me-1" style="font-size:0.6rem;"></i>For Rent</span>
+        </div>
+      </div>
+      <p style="font-size:0.9rem;color:var(--gray);margin-top:10px;"><i class="fas fa-map-marker-alt"
+          style="color:var(--secondary)"></i> 12A, Seabreeze Society, Linking Road, Bandra West, Mumbai – 400050</p>
+    </div>
+  </div>
+
+  <!-- MAIN DETAIL CONTENT -->
+  <section style="padding: 40px 0 80px; background: var(--light);">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- LEFT COLUMN -->
+        <div class="col-lg-8">
+
+          <!-- Gallery -->
+          <div class="gallery-main mb-2">
+            <img id="mainGalleryImg" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=900&q=80"
+              alt="Property Main Image">
+          </div>
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active">
+              <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=300&q=80" alt="View 1">
+            </div>
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=300&q=80" alt="View 2">
+            </div>
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80" alt="View 3">
+            </div>
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&q=80" alt="View 4">
+            </div>
+          </div>
+
+          <!-- Key Features -->
+          <div class="detail-features-grid mt-4" data-reveal>
+            <div class="detail-feat"><i class="fas fa-bed"></i><span>Bedrooms</span><strong>3</strong></div>
+            <div class="detail-feat"><i class="fas fa-bath"></i><span>Bathrooms</span><strong>2</strong></div>
+            <div class="detail-feat"><i class="fas fa-vector-square"></i><span>Area</span><strong>1200 sqft</strong>
+            </div>
+            <div class="detail-feat"><i class="fas fa-car"></i><span>Parking</span><strong>1 Covered</strong></div>
+            <div class="detail-feat"><i class="fas fa-layer-group"></i><span>Floor</span><strong>5th of 15</strong>
+            </div>
+            <div class="detail-feat"><i
+                class="fas fa-calendar-alt"></i><span>Available</span><strong>Immediately</strong></div>
+          </div>
+
+          <!-- Description -->
+          <div data-reveal>
+            <h4 class="info-section-title">Property Description</h4>
+            <p style="color:#555;font-size:0.93rem;line-height:1.9;">
+              This beautifully appointed 3BHK flat is located in the heart of Bandra West, one of Mumbai's most
+              sought-after residential localities. The apartment is spread across 1,200 sq.ft. and features a
+              well-designed layout with spacious bedrooms, a large living-dining area, a fully equipped modular kitchen,
+              and two modern bathrooms.
+            </p>
+            <p style="color:#555;font-size:0.93rem;line-height:1.9;margin-top:12px;">
+              The flat is semi-furnished with wardrobes, air conditioners in all bedrooms, and a chimney in the kitchen.
+              The society offers excellent amenities including a rooftop swimming pool, gymnasium, children's play area,
+              and 24/7 security. Walking distance to major hospitals, schools, shopping centres, and Bandra railway
+              station.
+            </p>
+          </div>
+
+          <!-- Property Specs -->
+          <div data-reveal>
+            <h4 class="info-section-title">Property Specifications</h4>
+            <table class="spec-table">
+              <tr>
+                <td>Property Type</td>
+                <td>Residential Flat / Apartment</td>
+              </tr>
+              <tr>
+                <td>Configuration</td>
+                <td>3 BHK</td>
+              </tr>
+              <tr>
+                <td>Super Built-up Area</td>
+                <td>1,200 sq.ft.</td>
+              </tr>
+              <tr>
+                <td>Carpet Area</td>
+                <td>980 sq.ft.</td>
+              </tr>
+              <tr>
+                <td>Furnishing Status</td>
+                <td>Semi-Furnished</td>
+              </tr>
+              <tr>
+                <td>Floor Number</td>
+                <td>5th Floor (out of 15)</td>
+              </tr>
+              <tr>
+                <td>Facing Direction</td>
+                <td>East (Sea-Facing)</td>
+              </tr>
+              <tr>
+                <td>Age of Property</td>
+                <td>4 Years</td>
+              </tr>
+              <tr>
+                <td>Security Deposit</td>
+                <td>3 Months Rent</td>
+              </tr>
+              <tr>
+                <td>Maintenance Charges</td>
+                <td>₹3,500 / month</td>
+              </tr>
+              <tr>
+                <td>Possession Status</td>
+                <td>Ready to Move</td>
+              </tr>
+              <tr>
+                <td>RERA Registered</td>
+                <td>Yes (MH/RERA/A51700000001)</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Amenities -->
+          <div data-reveal>
+            <h4 class="info-section-title">Amenities</h4>
+            <div class="amenities-grid">
+              <span class="amenity-tag"><i class="fas fa-swimming-pool"></i> Swimming Pool</span>
+              <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gymnasium</span>
+              <span class="amenity-tag"><i class="fas fa-shield-alt"></i> 24/7 Security</span>
+              <span class="amenity-tag"><i class="fas fa-camera"></i> CCTV</span>
+              <span class="amenity-tag"><i class="fas fa-car"></i> Covered Parking</span>
+              <span class="amenity-tag"><i class="fas fa-bolt"></i> Power Backup</span>
+              <span class="amenity-tag"><i class="fas fa-wifi"></i> High-Speed WiFi</span>
+              <span class="amenity-tag"><i class="fas fa-child"></i> Children's Play Area</span>
+              <span class="amenity-tag"><i class="fas fa-fire-extinguisher"></i> Fire Safety</span>
+              <span class="amenity-tag"><i class="fas fa-elevator"></i> Lifts (2)</span>
+              <span class="amenity-tag"><i class="fas fa-leaf"></i> Garden</span>
+              <span class="amenity-tag"><i class="fas fa-trash-alt"></i> Waste Management</span>
+            </div>
+          </div>
+
+          <!-- Location Map -->
+          <div data-reveal>
+            <h4 class="info-section-title">Location</h4>
+            <div class="map-embed">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.1!2d72.8347!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c95f50000001%3A0x1!2sBandra+West%2C+Mumbai!5e0!3m2!1sen!2sin!4v1711000000000!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="row g-3 mt-2">
+              <div class="col-6 col-md-3">
+                <div
+                  style="background:#fff;padding:12px;border-radius:10px;text-align:center;border:1px solid #eee;font-size:0.83rem;">
+                  <i class="fas fa-train"
+                    style="color:var(--secondary);font-size:1.2rem;display:block;margin-bottom:6px;"></i>
+                  <div style="font-weight:700;color:var(--primary);">Bandra Stn.</div>
+                  <div style="color:var(--gray);">0.8 km</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div
+                  style="background:#fff;padding:12px;border-radius:10px;text-align:center;border:1px solid #eee;font-size:0.83rem;">
+                  <i class="fas fa-school"
+                    style="color:var(--secondary);font-size:1.2rem;display:block;margin-bottom:6px;"></i>
+                  <div style="font-weight:700;color:var(--primary);">School</div>
+                  <div style="color:var(--gray);">0.5 km</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div
+                  style="background:#fff;padding:12px;border-radius:10px;text-align:center;border:1px solid #eee;font-size:0.83rem;">
+                  <i class="fas fa-hospital"
+                    style="color:var(--secondary);font-size:1.2rem;display:block;margin-bottom:6px;"></i>
+                  <div style="font-weight:700;color:var(--primary);">Hospital</div>
+                  <div style="color:var(--gray);">1.2 km</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div
+                  style="background:#fff;padding:12px;border-radius:10px;text-align:center;border:1px solid #eee;font-size:0.83rem;">
+                  <i class="fas fa-shopping-bag"
+                    style="color:var(--secondary);font-size:1.2rem;display:block;margin-bottom:6px;"></i>
+                  <div style="font-weight:700;color:var(--primary);">Mall</div>
+                  <div style="color:var(--gray);">0.3 km</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end left col -->
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="col-lg-4">
+          <!-- Price Card -->
+          <div class="sidebar-card" data-reveal>
+            <div class="prop-badge rent mb-3" style="display:inline-block;font-size:0.8rem;">For Rent</div>
+            <div class="detail-price">₹28,000 <small>/ month</small></div>
+            <p style="font-size:0.82rem;color:var(--gray);margin:4px 0 20px;">+ ₹3,500 Maintenance</p>
+            <hr>
+            <div class="d-grid gap-2 mb-4">
+              <a href="contact.html" class="btn-primary-custom"
+                style="justify-content:center;border:none;cursor:pointer;font-size:0.95rem;">
+                <i class="fas fa-phone-alt"></i> Contact Agent
+              </a>
+              <a href="contact.html"
+                style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:2px solid var(--primary);border-radius:50px;color:var(--primary);font-weight:600;font-family:'Poppins',sans-serif;font-size:0.92rem;transition:var(--transition);"
+                onmouseover="this.style.background='var(--primary)';this.style.color='#fff'"
+                onmouseout="this.style.background='transparent';this.style.color='var(--primary)'">
+                <i class="fas fa-calendar-check"></i> Schedule Visit
+              </a>
+            </div>
+            <!-- Quick Enquiry -->
+            <h6 style="color:var(--primary);margin-bottom:14px;font-size:0.95rem;">Quick Enquiry</h6>
+            <form id="contactForm" style="display:flex;flex-direction:column;gap:10px;">
+              <input type="text" class="form-control-custom" placeholder="Your Name" required>
+              <input type="tel" class="form-control-custom" placeholder="Phone Number" required>
+              <input type="email" class="form-control-custom" placeholder="Email Address">
+              <button type="submit" class="btn-primary-custom"
+                style="justify-content:center;border:none;cursor:pointer;font-size:0.9rem;">
+                <i class="fas fa-paper-plane"></i> Send Enquiry
+              </button>
+            </form>
+          </div>
+
+          <!-- Agent Card -->
+          <!-- <div class="agent-card" data-reveal>
+            <div class="d-flex align-items-center gap-3 mb-16">
+              <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Agent" class="agent-avatar">
+              <div>
+                <div style="font-weight:700;color:var(--primary);font-family:'Poppins',sans-serif;">Vivek Buildcon Team</div>
+                <div style="font-size:0.8rem;color:var(--secondary);font-weight:600;">Senior Property Advisor</div>
+                <div style="font-size:0.78rem;color:var(--gray);">12+ yrs experience</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+              <a href="tel:+919876543210" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#333;padding:10px 14px;background:var(--light);border-radius:10px;transition:var(--transition);" onmouseover="this.style.background='rgba(232,80,42,0.08)'" onmouseout="this.style.background='var(--light)'">
+                <i class="fas fa-phone" style="color:var(--secondary)"></i> +91 77963 67677
+              </a>
+              <a href="https://wa.me/917083531138" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#333;padding:10px 14px;background:var(--light);border-radius:10px;transition:var(--transition);" onmouseover="this.style.background='rgba(37,211,102,0.1)'" onmouseout="this.style.background='var(--light)'">
+                <i class="fab fa-whatsapp" style="color:#25d366"></i> WhatsApp
+              </a>
+            </div>
+          </div> -->
+
+          <!-- Share -->
+          <!-- <div style="background:#fff;border-radius:var(--radius);padding:20px;border:1px solid #eee;box-shadow:var(--shadow-sm);margin-top:20px;" data-reveal>
+            <h6 style="color:var(--primary);margin-bottom:14px;font-size:0.92rem;">Share This Property</h6>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="#" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;background:#1877f2;color:#fff;border-radius:8px;font-size:0.8rem;font-weight:600;"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;background:#25d366;color:#fff;border-radius:8px;font-size:0.8rem;font-weight:600;"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;background:#0a66c2;color:#fff;border-radius:8px;font-size:0.8rem;font-weight:600;"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" onclick="navigator.clipboard.writeText(location.href);return false;" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;background:var(--light);color:var(--primary);border-radius:8px;font-size:0.8rem;font-weight:600;border:1px solid #eee;"><i class="fas fa-link"></i></a>
+            </div>
+          </div> -->
+
+        </div><!-- end sidebar -->
+      </div><!-- end row -->
+
+      <!-- SIMILAR PROPERTIES -->
+      <div class="mt-5" data-reveal>
+        <h3 style="color:var(--primary);font-size:1.4rem;margin-bottom:6px;">Similar <span
+            style="color:var(--secondary)">Properties</span></h3>
+        <div style="width:40px;height:3px;background:var(--secondary);border-radius:2px;margin-bottom:24px;"></div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="similar-card">
+              <div style="position:relative">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80" alt="Similar 1">
+                <span class="prop-badge sale" style="position:absolute;top:10px;left:10px;">For Sale</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-price">₹75 Lakh</div>
+                <div class="sc-title">2BHK Apartment, Andheri</div>
+                <div class="sc-loc"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Andheri East,
+                  Mumbai</div>
+                <a href="contact.html" class="btn-view-details mt-2">Get Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="similar-card">
+              <div style="position:relative">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80" alt="Similar 2">
+                <span class="prop-badge rent" style="position:absolute;top:10px;left:10px;">Rent</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-price">₹35,000 <span style="font-size:0.78rem;font-weight:400;color:var(--gray)">/
+                    mo</span></div>
+                <div class="sc-title">3BHK Flat, Juhu</div>
+                <div class="sc-loc"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Juhu, Mumbai
+                </div>
+                <a href="contact.html" class="btn-view-details mt-2">Get Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="similar-card">
+              <div style="position:relative">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80" alt="Similar 3">
+                <span class="prop-badge new" style="position:absolute;top:10px;left:10px;">New</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-price">₹1.1 Crore</div>
+                <div class="sc-title">4BHK Luxury Flat, Versova</div>
+                <div class="sc-loc"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Versova, Mumbai
+                </div>
+                <a href="contact.html" class="btn-view-details mt-2">Get Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="similar-card">
+              <div style="position:relative">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Similar 4">
+                <span class="prop-badge rent" style="position:absolute;top:10px;left:10px;">Rent</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-price">₹22,000 <span style="font-size:0.78rem;font-weight:400;color:var(--gray)">/
+                    mo</span></div>
+                <div class="sc-title">2BHK Flat, Khar West</div>
+                <div class="sc-loc"><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Khar West,
+                  Mumbai</div>
+                <a href="contact.html" class="btn-view-details mt-2">Get Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-brand" href="index.html">
+            <img src="assets/logo.png" alt="Vivek Buildcon Logo" class="brand-logo footer-logo">Vivek<span>Buildcon</span>
+          </a>
+          <p class="footer-desc">Pune’s most trusted real estate platform. We connect buyers, sellers, and renters with
+            verified properties across the city, ensuring a seamless and transparent experience.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+            <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Categories</h6>
+          <ul class="footer-links">
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Flats & Apartments</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Office Spaces</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Shops & Showrooms</a></li>
+            <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Land & Plots</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="footer-heading">Contact Info</h6>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Shop No. 12, Bhau Smruti, Umbrya Ganpati Chowk,
+                Opposite New Bikaner Sweets, Dhayari, Pune, India, Maharashtra - 411041</a></li>
+            <li><a href="tel:+917796367677"><i class="fas fa-phone"></i> +91 77963 67677</a></li>
+            <li><a href="mailto:vivekbuildcon1@gmail.com"><i class="fas fa-envelope"></i> vivekbuildcon1@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2024 <span>Vivek Buildcon</span>. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
