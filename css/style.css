@@ -254,19 +254,20 @@ img {
   background: rgba(240, 165, 0, 0.2);
   border: 1px solid var(--accent);
   color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.6rem;
+  font-weight: 400;
   letter-spacing: 2px;
   text-transform: uppercase;
   padding: 6px 16px;
   border-radius: 50px;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
+  margin-top: 40px;
   animation: fadeInDown 0.8s ease 0.2s both;
 }
 
 .hero-title {
   font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
   line-height: 1.15;
   margin-bottom: 22px;
